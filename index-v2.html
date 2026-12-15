@@ -7,13 +7,13 @@
 :root{--crim:#A2051D;--card:#E2C6CB;--ink:#3B5E20;--fld:#fff7f8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#47692B;--ink:#E2C6CB;--fld:#2F4F1C}}
-:root[data-theme="dark"]{--card:#47692B;--ink:#E2C6CB;--fld:#2F4F1C}
+:root[data-theme="dark"]{--card:#47692B;--ink:#c42f4a;--fld:#2F4F1C}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#3B5E20 radial-gradient(circle at 15% 0,#6F9A45,#3B5E20 65%);font:15px/1.5 'DM Sans',system-ui,sans-serif;color:#E2C6CB}
 .bg{position:fixed;inset:0;width:100%;height:100%;opacity:.35;pointer-events:none}
 .win{position:relative;max-width:1000px;margin:16px auto;border-radius:16px;overflow:hidden;background:rgba(42,70,22,.6);box-shadow:0 20px 60px #0008;border:2px solid #D5E49155}
 .tb{display:flex;gap:8px;align-items:center;padding:10px 14px;background:#2A4616;font:800 13px Syne,sans-serif;letter-spacing:.06em;color:#D5E491}
-.tb i{width:12px;height:12px;border-radius:50%;background:#E2C6CB}.tb i:nth-child(2){background:#D5E491}.tb i:nth-child(3){background:#A2051D}
+.tb i{width:12px;height:12px;border-radius:50%;background:#d38291}.tb i:nth-child(2){background:#D5E491}.tb i:nth-child(3){background:#A2051D}
 .tb span{margin-left:8px}
 .scr{padding:24px;min-height:72vh}
 .hide{display:none!important}
@@ -23,14 +23,14 @@ h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-
 label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13px;flex:1 1 150px}
 input,select{font:500 15px 'DM Sans',sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #A2051D55;background:var(--fld);color:var(--ink);width:100%}
 input:focus,select:focus,.btn:focus-visible{outline:3px solid #A2051D;outline-offset:2px}
-.btn{background:var(--crim);color:#E2C6CB;border:0;border-radius:10px;padding:11px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;margin:0 8px 14px 0}
+.btn{background:var(--crim);color:#8d3d4b;border:0;border-radius:10px;padding:11px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;margin:0 8px 14px 0}
 .btn:hover{filter:brightness(1.2)}.btn:disabled{opacity:.5;cursor:default}
 .ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--crim)}
 .out{background:#3B5E20;color:#D5E491;border:1px solid #D5E49166;border-radius:12px;padding:14px 16px;font:italic 800 20px 'Playfair Display',Georgia,serif;margin-top:6px;word-break:break-word}
 .chk{flex-direction:row;align-items:center;gap:8px;flex:0 0 auto}.chk input{width:auto;accent-color:#A2051D}
 .tiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.tile{background:#3B5E20;color:#D5E491;border-radius:12px;padding:12px 20px;text-align:center;min-width:90px}.tile b{display:block;font:italic 800 30px 'Playfair Display',Georgia,serif;color:#E2C6CB}
 .lst{list-style:none;padding:0;margin:0 0 12px;max-height:230px;overflow:auto}.lst li{padding:9px 12px;border-radius:8px;cursor:pointer;border-bottom:1px solid #A2051D33}.lst li:hover{background:#A2051D18}
-.sel{background:#A2051D !important;color:#E2C6CB}
+.sel{background:#A2051D !important;color:#97646e}
 .tw{overflow-x:auto;margin-bottom:12px}table{width:100%;border-collapse:collapse}th{background:#3B5E20;color:#D5E491;text-align:left;padding:9px 12px;font:700 13px Syne,sans-serif}td{padding:9px 12px;border-bottom:1px solid #A2051D33}tr[data-i]{cursor:pointer}
 .note{font-size:13px;opacity:.8}
 .bar{height:26px;border-radius:13px;background:#3B5E20;overflow:hidden;border:2px solid #3B5E20}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D5E491,#A2051D)}
@@ -158,6 +158,13 @@ body{
 }
 .datos-sub{color:#111;line-height:1.6}
 .datos-card label{color:#111}
+.datos-card input,.datos-card select{
+  color:#111;
+  -webkit-text-fill-color:#111;
+  caret-color:#111;
+}
+.datos-card input::placeholder{color:#111;opacity:.72}
+.datos-card input[readonly]{background:#f4ecee;color:#111;cursor:not-allowed}
 .avatar-lg{
   width:112px;
   height:112px;
@@ -327,14 +334,14 @@ input:focus,select:focus{
 <form id="fd">
   <div class="row">
     <label>Nombre del Alumno<input id="d-nom" value="Ariella" placeholder="Ej. Ariella López" required></label>
-    <label>Área Profesional<input id="d-area" placeholder="Ej. Ingeniería en Sistemas Computacionales" required></label>
+    <label>Carrera<input id="d-area" value="I.S.C" readonly required></label>
   </div>
   <div class="row">
     <label>Semestre<input id="d-sem" placeholder="Ej. 5to Semestre" required></label>
-    <label>Grupo<input id="d-grp" placeholder="Ej. A" required></label>
+    <label>Grupo<input id="d-grp" value="A" readonly required></label>
   </div>
   <div class="row">
-    <label>Nombre del Docente<input id="d-doc" placeholder="Ej. Ing. / Mtro. titular" required></label>
+    <label>Nombre del Docente<input id="d-doc" value="MARIA ELENA" readonly required></label>
   </div>
   <button class="btn" type="submit">Continuar al Menú Principal →</button>
 </form>
@@ -390,7 +397,7 @@ const renderMeta=()=>{
   $('#meta-alumno').innerHTML=`
     <img class="avatar-sm" src="${AVATAR}" alt="Foto de alumno">
     <span><strong>Alumno:</strong> ${esc(alumno.nombre)}</span>
-    <span><strong>Área:</strong> ${esc(alumno.area)}</span>
+    <span><strong>Carrera:</strong> ${esc(alumno.area)}</span>
     <span><strong>Semestre:</strong> ${esc(alumno.semestre)}</span>
     <span><strong>Grupo:</strong> ${esc(alumno.grupo)}</span>
     <span><strong>Docente:</strong> ${esc(alumno.docente)}</span>
@@ -591,10 +598,10 @@ $('#fd').onsubmit=ev=>{
   ev.preventDefault();
   alumno={
     nombre:$('#d-nom').value.trim(),
-    area:$('#d-area').value.trim(),
+    area:'I.S.C',
     semestre:$('#d-sem').value.trim(),
-    grupo:$('#d-grp').value.trim(),
-    docente:$('#d-doc').value.trim()
+    grupo:'A',
+    docente:'MARIA ELENA'
   };
   if(Object.values(alumno).some(v=>!v))return msg('Completa todos los campos del alumno.');
   renderMeta();
