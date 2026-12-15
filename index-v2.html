@@ -95,6 +95,220 @@ input:focus,select:focus,.btn:focus-visible{outline:3px solid #A2051D;outline-of
 .trk{margin-right:36px}.trk .fin{left:auto;right:-36px}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.scr{padding:16px}}
 @media(prefers-reduced-motion:reduce){.ac.lit .fan{animation:none}*{transition:none!important}}
+/* Refined visual system */
+:root{
+  --radius-xl:22px;
+  --radius-lg:16px;
+  --shadow:0 24px 70px rgba(27,42,20,.28);
+}
+body{
+  background:
+    radial-gradient(circle at 12% 8%,rgba(213,228,145,.22),transparent 24rem),
+    radial-gradient(circle at 92% 88%,rgba(162,5,29,.16),transparent 26rem),
+    #31551e;
+  letter-spacing:.01em;
+}
+.bg{opacity:.14}
+.win{
+  max-width:1080px;
+  margin:clamp(8px,3vw,32px) auto;
+  min-height:calc(100vh - clamp(16px,6vw,64px));
+  border:1px solid rgba(213,228,145,.22);
+  border-radius:var(--radius-xl);
+  background:rgba(35,61,24,.92);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+}
+.tb{
+  height:48px;
+  padding:0 18px;
+  background:rgba(35,61,22,.96);
+  border-bottom:1px solid rgba(213,228,145,.14);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.tb i{
+  width:10px;
+  height:10px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.08);
+}
+.scr{padding:clamp(18px,4vw,38px)}
+.card{
+  border:1px solid rgba(162,5,29,.16);
+  border-radius:var(--radius-xl);
+  box-shadow:0 16px 36px rgba(49,43,20,.14);
+}
+.datos-card{
+  max-width:760px;
+  margin:auto;
+  padding:clamp(22px,4vw,34px);
+  background:linear-gradient(145deg,#ecdde0 0%,#d9bcc3 100%);
+}
+.datos-hdr{
+  padding-bottom:18px;
+  margin-bottom:20px;
+  border-bottom:1px solid rgba(162,5,29,.16);
+  gap:18px;
+}
+.datos-card h1{
+  color:#3b5e20;
+  font-size:clamp(30px,5vw,43px);
+  line-height:1.05;
+}
+.datos-sub{color:#5f5d4d;line-height:1.6}
+.avatar-lg{
+  width:112px;
+  height:112px;
+  border-width:4px;
+  border-color:rgba(162,5,29,.75);
+  box-shadow:0 14px 28px rgba(59,94,32,.18);
+}
+.datos-card .row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin:0 0 16px;
+}
+.datos-card label:last-child:nth-child(odd){grid-column:1/-1}
+label{color:inherit}
+input,select{
+  min-height:46px;
+  border:1px solid rgba(59,94,32,.22);
+  border-radius:12px;
+  background:rgba(255,255,255,.78);
+  transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+input:hover,select:hover{
+  border-color:rgba(162,5,29,.42);
+}
+input:focus,select:focus{
+  border-color:#a2051d;
+  box-shadow:0 0 0 4px rgba(162,5,29,.1);
+  outline:none;
+}
+.btn{
+  min-height:44px;
+  border-radius:12px;
+  box-shadow:0 8px 18px rgba(162,5,29,.18);
+  transition:transform .16s,box-shadow .16s,filter .16s;
+}
+.btn:not(:disabled):hover{
+  transform:translateY(-1px);
+  box-shadow:0 11px 22px rgba(162,5,29,.24);
+  filter:none;
+}
+.datos-card .btn[type="submit"]{
+  width:100%;
+  margin:8px 0 0;
+}
+.hero{
+  grid-template-columns:minmax(240px,.82fr) minmax(340px,1.18fr);
+  gap:clamp(24px,5vw,52px);
+  min-height:calc(72vh - 48px);
+}
+.hero h1{
+  font-size:clamp(48px,7vw,78px);
+  text-shadow:0 8px 30px rgba(213,228,145,.08);
+}
+.hero p{color:#e8edc6}
+.logos{
+  padding:8px 12px;
+  width:max-content;
+  border:1px solid rgba(213,228,145,.16);
+  border-radius:999px;
+  background:rgba(213,228,145,.06);
+}
+.panel{
+  padding:clamp(20px,3vw,28px);
+  border:1px solid rgba(213,228,145,.18);
+  border-radius:var(--radius-xl);
+  background:linear-gradient(145deg,rgba(45,75,28,.94),rgba(35,61,24,.94));
+  box-shadow:0 18px 44px rgba(20,43,15,.24);
+}
+.panel h2{
+  margin-bottom:18px;
+  border:none;
+  color:#f0edba;
+  font-size:27px;
+}
+.panel label{color:#d5e491}
+.panel select{
+  border:1px solid rgba(213,228,145,.28);
+  background:#f5efef;
+  box-shadow:0 8px 20px rgba(20,43,15,.12);
+}
+.panel .desc{
+  min-height:58px;
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(213,228,145,.07);
+}
+.menu-actions{margin-top:18px}
+.alumno-meta{
+  margin-bottom:20px;
+  border:1px solid rgba(213,228,145,.16);
+  border-radius:14px;
+  background:rgba(213,228,145,.07);
+  padding:10px 14px;
+}
+.alumno-meta .btn{
+  margin-left:auto;
+  box-shadow:none;
+  border-radius:999px;
+}
+.jf{
+  border:1px solid rgba(27,42,107,.3);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+}
+.jt{
+  height:44px;
+  padding:0 14px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius-xl) var(--radius-xl) 0 0;
+}
+.jb{padding:clamp(18px,4vw,36px)}
+.sheet{
+  border-radius:18px;
+  box-shadow:8px 8px 0 rgba(27,42,107,.82);
+  padding:clamp(18px,3vw,28px);
+}
+.sheet h4{color:var(--ink)}
+.sheet input,.sheet select{
+  min-height:42px;
+}
+.out{
+  border-radius:14px;
+  box-shadow:inset 0 1px rgba(255,255,255,.08);
+}
+.lst li,.tw table tr{
+  transition:background .14s,color .14s;
+}
+@media(max-width:720px){
+  .win{
+    width:100%;
+    min-height:100vh;
+    margin:0;
+    border-width:0;
+    border-radius:0;
+  }
+  .tb{border-radius:0}
+  .scr{padding:16px}
+  .datos-card .row{grid-template-columns:1fr}
+  .datos-card label:last-child:nth-child(odd){grid-column:auto}
+  .datos-hdr{align-items:flex-start}
+  .avatar-lg{width:88px;height:88px}
+  .hero{
+    grid-template-columns:1fr;
+    min-height:auto;
+  }
+  .hero h1{font-size:44px}
+  .panel{margin-top:4px}
+  .jb{padding:14px}
+  .sheet{padding:16px}
+  .alumno-meta{align-items:flex-start}
+  .alumno-meta .btn{width:100%;margin:4px 0 0}
+}
 </style></head><body>
 <svg class="bg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#D5E491"><ellipse cx="60" cy="430" rx="55" ry="210" transform="rotate(-28 60 430)"/><ellipse cx="760" cy="120" rx="50" ry="190" transform="rotate(30 760 120)"/><ellipse cx="700" cy="540" rx="48" ry="170" transform="rotate(-50 700 540)"/></g><path d="M0 0C90 90 120 200 60 330" stroke="#A2051D" stroke-width="10" fill="none"/><g fill="#E2C6CB"><ellipse cx="410" cy="40" rx="30" ry="62" transform="rotate(-20 410 40)"/><ellipse cx="450" cy="55" rx="26" ry="55" transform="rotate(25 450 55)"/></g></svg>
 <main class="win">
